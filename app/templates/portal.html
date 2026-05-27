@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="portal-hero">
+  <span class="eyebrow">Escolha o sistema</span>
+  <h1>Central de Estudos, Robótica e Editor</h1>
+  <p class="lead">Esta tela separa o sistema de Robótica/Casa Autônoma do Editor visual. Assim você não mistura estudo, automação, projetos web e IA.</p>
+</section>
+<section class="grid two portal-grid">
+  <a class="system-card" href="{{ url_for('main.index') }}">
+    <div class="system-icon">🤖</div>
+    <h2>Robótica e Casa Autônoma</h2>
+    <p>Curso completo, compras, arquitetura, projetos, impressão 3D, progresso e MCP inteligente.</p>
+    <span>Entrar no sistema →</span>
+  </a>
+  <a class="system-card" href="{{ url_for('main.editor_home') }}">
+    <div class="system-icon">🧩</div>
+    <h2>Editor</h2>
+    <p>Editor separado com HTML, CSS, JavaScript, prévia ao vivo, projetos salvos e assistência via Google/Gemini.</p>
+    <span>Entrar no editor →</span>
+  </a>
+</section>
+<section class="card">
+  <h2>Organização recomendada</h2>
+  <p>Use Robótica e Casa Autônoma para aprender e planejar dispositivos. Use o Editor para criar telas, painéis, dashboards e páginas que podem depois virar parte da sua automação.</p>
+</section>
+{% endblock %}

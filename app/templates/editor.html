@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero editor-hero">
+  <div>
+    <span class="eyebrow">Sistema separado</span>
+    <h1>Editor Visual</h1>
+    <p>Crie páginas e painéis com HTML, CSS e JavaScript separados. A prévia atualiza no navegador e os projetos ficam salvos no banco SQLite.</p>
+    <div class="actions">
+      <form method="post" action="{{ url_for('main.editor_new') }}"><button class="btn primary" type="submit">Novo projeto</button></form>
+      <a class="btn" href="{{ url_for('main.portal') }}">Voltar para escolha</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <h3>IA do Editor</h3>
+    <p>Use a mesma chave Google/Gemini do MCP. Peça alterações no layout, responsividade, botões, cores, organização e JavaScript.</p>
+    <p><strong>Modelo atual:</strong> {{ settings.get('gemini_model', 'gemini-2.5-flash') }}</p>
+  </div>
+</section>
+
+<section class="editor-layout">
+  <aside class="editor-projects card">
+    <h2>Projetos</h2>
+    {% for p in projects %}
+      <a class="project-link {% if p.id == project.id %}active{% endif %}" href="{{ url_for('main.editor_home', project_id=p.id) }}">
+        <strong>{{ p.name }}</strong><small>{{ p.updated_at }}</small>
+      </a>
+    {% endfor %}
+  </aside>
+
+  <section class="editor-workspace">
+    <form method="post" action="{{ url_for('main.editor_save') }}" id="editorForm">
+      <input type="hidden" name="project_id" value="{{ project.id }}">
+      <div class="editor-topbar card">
+        <label>Nome do projeto
+          <input name="name" value="{{ project.name }}">
+        </label>
+        <div class="editor-actions">
+          <button class="btn primary" type="submit">Salvar projeto</button>
+        </div>
+      </div>
+      <div class="preview-card card">
+        <div class="preview-head"><h2>Prévia ao vivo</h2><button class="btn" type="button" id="refreshPreview">Atualizar prévia</button></div>
+        <iframe id="previewFrame" title="Prévia do projeto"></iframe>
+      </div>
+      <div class="code-grid">
+        <label class="code-box">HTML<textarea name="html" id="htmlCode" spellcheck="false">{{ project.html }}</textarea></label>
+        <label class="code-box">CSS<textarea name="css" id="cssCode" spellcheck="false">{{ project.css }}</textarea></label>
+        <label class="code-box">JavaScript<textarea name="js" id="jsCode" spellcheck="false">{{ project.js }}</textarea></label>
+      </div>
+    </form>
+
+    <form class="card ai-editor-form" method="post" action="{{ url_for('main.editor_ai') }}">
+      <h2>Conversar com a IA sobre este projeto</h2>
+      <p>Explique o que você quer mudar. A IA vai responder com orientação e blocos separados de HTML, CSS e JS.</p>
+      <input type="hidden" name="project_id" value="{{ project.id }}">
+      <input type="hidden" name="html" id="aiHtml">
+      <input type="hidden" name="css" id="aiCss">
+      <input type="hidden" name="js" id="aiJs">
+      <textarea name="request" rows="4" placeholder="Exemplo: deixe esse painel responsivo para celular e crie um botão para abrir uma janela de configuração"></textarea>
+      <button class="btn primary" type="submit" onclick="syncAiFields()">Pedir ajuda da IA</button>
+    </form>
+
+    <section class="card">
+      <h2>Histórico da IA do Editor</h2>
+      {% if history %}
+        <div class="history-list">
+          {% for h in history %}
+            <article class="history-card {% if not h.useful %}muted{% endif %}">
+              <div class="history-head">
+                <div><strong>{{ h.request }}</strong><small>{{ h.created_at }} · {{ h.model }}</small></div>
+                <div class="history-actions">
+                  <form method="post" action="{{ url_for('main.editor_history_toggle_useful', item_id=h.id) }}"><input type="hidden" name="project_id" value="{{ project.id }}"><button type="submit">{% if h.useful %}Não usar como base{% else %}Usar como base{% endif %}</button></form>
+                  <form method="post" action="{{ url_for('main.editor_history_delete', item_id=h.id) }}"><input type="hidden" name="project_id" value="{{ project.id }}"><button class="danger" type="submit">Remover</button></form>
+                </div>
+              </div>
+              <pre class="answer">{{ h.answer }}</pre>
+            </article>
+          {% endfor %}
+        </div>
+      {% else %}
+        <p>Nenhuma conversa ainda.</p>
+      {% endif %}
+    </section>
+
+    <form method="post" action="{{ url_for('main.editor_delete', project_id=project.id) }}" onsubmit="return confirm('Deseja remover este projeto?')">
+      <button class="danger" type="submit">Remover projeto atual</button>
+    </form>
+  </section>
+</section>
+
+<section class="card">
+  <h2>Editor Next original</h2>
+  <p>O ZIP enviado foi mantido em <code>editor_next_original/</code> como base para evolução futura. Ele é um app Node/Next separado; este painel Flask acima é o editor integrado que roda junto no Railway.</p>
+</section>
+{% endblock %}

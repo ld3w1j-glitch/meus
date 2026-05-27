@@ -3,17 +3,19 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{{ title or 'Robótica e Casa Autônoma' }}</title>
+  <title>{{ title or 'Central Robótica + Editor' }}</title>
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
   <aside class="sidebar">
     <div class="brand">
       <div class="logo">🤖</div>
-      <div><strong>Robótica</strong><span>Casa Autônoma</span></div>
+      <div><strong>Central</strong><span>Robótica + Editor</span></div>
     </div>
     <nav>
-      <a href="{{ url_for('main.index') }}">Início</a>
+      <a href="{{ url_for('main.portal') }}">Escolher sistema</a>
+      <a href="{{ url_for('main.index') }}">Robótica e Casa</a>
+      <a href="{{ url_for('main.editor_home') }}">Editor</a>
       <a href="{{ url_for('main.curso') }}">Curso completo</a>
       <a href="{{ url_for('main.compras') }}">O que comprar</a>
       <a href="{{ url_for('main.arquitetura') }}">Arquitetura</a>

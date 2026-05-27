@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Projetos práticos em ordem de dificuldade</h1>
+<p class="lead">Cada projeto ensina uma habilidade que será usada na casa autônoma.</p>
+<div class="grid two">
+{% for p in projects %}
+  <div class="card project">
+    <span class="badge">{{ p.level }}</span>
+    <h2>{{ p.title }}</h2>
+    <p>{{ p.objective }}</p>
+    <small><strong>Peças:</strong> {{ p.parts }}</small>
+  </div>
+{% endfor %}
+</div>
+{% endblock %}

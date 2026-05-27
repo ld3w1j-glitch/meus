@@ -1,0 +1,25 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Meu progresso</h1>
+<p class="lead">Marque o que já concluiu e registre observações dos seus testes.</p>
+<section class="module">
+  <h2>Checklist</h2>
+  <div class="checklist">
+  {% for item in checklist %}
+    <label><input type="checkbox" data-id="{{ item.id }}" {% if item.done %}checked{% endif %}> {{ item.title }}</label>
+  {% endfor %}
+  </div>
+</section>
+<section class="module">
+  <h2>Registrar anotação</h2>
+  <form method="post" class="note-form">
+    <input name="title" placeholder="Título do teste" required>
+    <textarea name="body" placeholder="O que você fez, peças usadas, erro encontrado, solução..." required></textarea>
+    <button class="btn primary" type="submit">Salvar anotação</button>
+  </form>
+</section>
+<section class="module">
+  <h2>Anotações</h2>
+  {% for n in notes %}<div class="note"><strong>{{ n.title }}</strong><small>{{ n.created_at }}</small><p>{{ n.body }}</p></div>{% else %}<p>Nenhuma anotação ainda.</p>{% endfor %}
+</section>
+{% endblock %}

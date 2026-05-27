@@ -1,0 +1,67 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">MCP interno</p>
+    <h1>Chat inteligente da sua robótica</h1>
+    <p>Converse com a IA sobre dúvidas específicas. Ela usa o contexto deste sistema, o roteiro de estudos, compras, arquitetura da casa autônoma e respostas anteriores marcadas como úteis.</p>
+  </div>
+</section>
+
+<div class="grid two">
+  <section class="card">
+    <h2>Fazer pergunta</h2>
+    <form method="post" class="form-stack">
+      <label for="question">Explique o problema, peça, erro ou ideia</label>
+      <textarea id="question" name="question" rows="7" placeholder="Exemplo: Quero automatizar a luz do quarto com ESP32, por onde começo com segurança?" required></textarea>
+      <button type="submit" class="primary">Perguntar para o MCP</button>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Configurações Google/Gemini</h2>
+    <form method="post" action="{{ url_for('main.mcp_config') }}" class="form-stack">
+      <label for="google_api_key">Google API Key</label>
+      <input id="google_api_key" name="google_api_key" type="password" placeholder="Cole sua chave aqui ou use variável GOOGLE_API_KEY no Railway">
+      <small>{% if settings.get('google_api_key') %}Uma chave já está salva no banco local.{% else %}Nenhuma chave salva no banco local ainda.{% endif %}</small>
+
+      <label for="gemini_model">Modelo Gemini</label>
+      <input id="gemini_model" name="gemini_model" value="{{ settings.get('gemini_model', 'gemini-2.5-flash') }}">
+      <button type="submit">Salvar configuração</button>
+    </form>
+    <div class="notice">
+      <strong>Railway:</strong> prefira cadastrar <code>GOOGLE_API_KEY</code> e <code>GEMINI_MODEL</code> nas variáveis do projeto. Assim você não deixa a chave dentro do código.
+    </div>
+  </section>
+</div>
+
+<section class="card">
+  <h2>Histórico do MCP</h2>
+  <p>Respostas marcadas como úteis entram no contexto das próximas conversas. Se uma resposta ficou ruim, remova ou desmarque para não virar referência.</p>
+  {% if history %}
+    <div class="history-list">
+      {% for item in history %}
+      <article class="history-card {% if not item['useful'] %}muted{% endif %}">
+        <div class="history-head">
+          <div>
+            <strong>{{ item['question'] }}</strong>
+            <small>{{ item['created_at'] }} · {{ item['model'] or 'sem modelo' }} · {% if item['useful'] %}útil para contexto{% else %}ignorado pela IA{% endif %}</small>
+          </div>
+          <div class="history-actions">
+            <form method="post" action="{{ url_for('main.mcp_toggle_useful', item_id=item['id']) }}">
+              <button type="submit">{% if item['useful'] %}Não usar como base{% else %}Usar como base{% endif %}</button>
+            </form>
+            <form method="post" action="{{ url_for('main.mcp_delete', item_id=item['id']) }}" onsubmit="return confirm('Remover esta resposta do histórico?')">
+              <button type="submit" class="danger">Remover</button>
+            </form>
+          </div>
+        </div>
+        <pre class="answer">{{ item['answer'] }}</pre>
+      </article>
+      {% endfor %}
+    </div>
+  {% else %}
+    <p>Nenhuma conversa registrada ainda.</p>
+  {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>O que comprar e em qual ordem</h1>
+<p class="lead">Não compre tudo de uma vez. Compre por fase, teste, aprenda e só então avance.</p>
+<div class="grid two">
+{% for group in shopping %}
+  <div class="card">
+    <span class="badge">{{ group.priority }}</span>
+    <h2>{{ group.phase }}</h2>
+    <ul>{% for item in group["items"] %}<li>{{ item }}</li>{% endfor %}</ul>
+  </div>
+{% endfor %}
+</div>
+<h2>Impressora 3D no futuro</h2>
+<div class="grid three">
+{% for p in printers %}
+  <div class="card"><h3>{{ p.name }}</h3><p>{{ p.why }}</p><small>{{ p.attention }}</small></div>
+{% endfor %}
+</div>
+<section class="module"><h2>Kit mínimo inicial</h2><p>Para começar de verdade: ESP32 DevKit, Arduino Uno compatível, protoboard, jumpers, LEDs, resistores, botões, sensor PIR, DHT22/BME280, relé 5V, multímetro e fonte USB decente.</p></section>
+{% endblock %}

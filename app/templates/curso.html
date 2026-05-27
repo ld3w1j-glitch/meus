@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Curso completo: ordem lógica da robótica</h1>
+<p class="lead">Siga os módulos em sequência. Cada etapa prepara a próxima.</p>
+{% for m in course %}
+<section class="module">
+  <h2>{{ m.title }}</h2>
+  <p><strong>Objetivo:</strong> {{ m.goal }}</p>
+  <div class="grid two">
+    <div><h3>Assuntos</h3><ul>{% for t in m.topics %}<li>{{ t }}</li>{% endfor %}</ul></div>
+    <div><h3>Projetos práticos</h3><ul>{% for p in m.projects %}<li>{{ p }}</li>{% endfor %}</ul></div>
+  </div>
+  <div class="warning">{{ m.warning }}</div>
+</section>
+{% endfor %}
+{% endblock %}

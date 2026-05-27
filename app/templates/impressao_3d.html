@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Impressão 3D para robótica</h1>
+<p class="lead">A impressora 3D entra quando você já sabe quais caixas, suportes e peças precisa criar.</p>
+<div class="grid three">
+{% for p in printers %}
+  <div class="card"><h2>{{ p.name }}</h2><p>{{ p.why }}</p><small>{{ p.attention }}</small></div>
+{% endfor %}
+</div>
+<section class="module">
+  <h2>Peças que você poderá criar</h2>
+  <ul>
+    <li>Caixas para ESP32, relés e fontes pequenas.</li>
+    <li>Suportes para sensores de presença, câmera, temperatura e fechadura.</li>
+    <li>Engrenagens, braços, adaptadores e guias.</li>
+    <li>Organizadores de cabos, trilhos, painéis e molduras.</li>
+  </ul>
+</section>
+<section class="module">
+  <h2>Ordem para aprender</h2>
+  <ol>
+    <li>Aprender CAD simples: Tinkercad, Fusion, FreeCAD ou Onshape.</li>
+    <li>Aprender medidas com paquímetro.</li>
+    <li>Modelar caixa simples com furos.</li>
+    <li>Fatiar no slicer e imprimir PLA.</li>
+    <li>Melhorar tolerância, encaixe e resistência com PETG.</li>
+  </ol>
+</section>
+{% endblock %}

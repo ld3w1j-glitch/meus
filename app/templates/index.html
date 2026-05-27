@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<section class="hero">
+  <div>
+    <p class="eyebrow">Do zero à casa autônoma</p>
+    <h1>Aprenda robótica com uma ordem lógica e construa seu próprio sistema para automatizar sua casa.</h1>
+    <p>Comece com eletrônica básica, avance para ESP32, sensores, motores, Flask, Home Assistant, IA local e impressão 3D para criar peças sob medida.</p>
+    <div class="actions">
+      <a class="btn primary" href="{{ url_for('main.curso') }}">Começar roteiro</a>
+      <a class="btn" href="{{ url_for('main.compras') }}">Ver lista de compras</a>
+    </div>
+  </div>
+  <div class="hero-card">
+    <h3>Regra principal</h3>
+    <p>Primeiro protótipo em baixa tensão. Depois integração local. Só então automação real da casa com segurança.</p>
+  </div>
+</section>
+
+<section class="grid three">
+  <div class="card"><h3>1. Aprender</h3><p>Eletrônica, lógica, sensores, motores e programação.</p></div>
+  <div class="card"><h3>2. Prototipar</h3><p>Montar em bancada, registrar testes e evitar riscos.</p></div>
+  <div class="card"><h3>3. Automatizar</h3><p>Integrar ESP32, Flask, MQTT e Home Assistant.</p></div>
+</section>
+
+<h2>Arquitetura geral</h2>
+<div class="timeline">
+{% for item in architecture %}
+  <div class="step"><strong>{{ loop.index }}. {{ item.layer }}</strong><p>{{ item.desc }}</p></div>
+{% endfor %}
+</div>
+
+<h2>Primeiros projetos recomendados</h2>
+<div class="grid two">
+{% for p in projects %}
+  <div class="card"><span class="badge">{{ p.level }}</span><h3>{{ p.title }}</h3><p>{{ p.objective }}</p><small>{{ p.parts }}</small></div>
+{% endfor %}
+</div>
+{% endblock %}

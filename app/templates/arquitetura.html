@@ -1,0 +1,18 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>Arquitetura profissional para casa autônoma</h1>
+<p class="lead">A casa precisa ser local, segura, modular e com modo manual.</p>
+<div class="architecture">
+{% for a in architecture %}
+  <div class="arch-node"><span>{{ loop.index }}</span><h3>{{ a.layer }}</h3><p>{{ a.desc }}</p></div>
+{% endfor %}
+</div>
+<section class="module">
+  <h2>Fluxo ideal de dados</h2>
+  <p>Sensor → ESP32/Arduino → MQTT/ESPHome/API → Home Assistant/Flask → Banco de dados → Dashboard → Automação → Atuador → Log de confirmação.</p>
+</section>
+<section class="module">
+  <h2>Regras de segurança</h2>
+  <ul>{% for r in safety %}<li>{{ r }}</li>{% endfor %}</ul>
+</section>
+{% endblock %}
